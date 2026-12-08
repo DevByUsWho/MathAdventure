@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c5ce7">
+  <title>Math Adventure: The Kingdom of Numbers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="#" aria-label="Math Adventure home" onclick="showScreen('home'); return false;">
+      <span class="brand-icon">🏰</span>
+      <span>Math Adventure</span>
+    </a>
+    <div class="audio-controls">
+      <button class="small-button" id="musicToggle" type="button" aria-pressed="true">🎵 Music: ON</button>
+      <button class="small-button" id="soundToggle" type="button" aria-pressed="true">🔊 Sounds: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen active home-screen">
+      <div class="hero-card">
+        <div class="hero-art" aria-hidden="true">
+          <span class="floating-star star-one">⭐</span>
+          <span class="floating-star star-two">✨</span>
+          <div class="castle">🏰</div>
+          <div class="hero-friends">🦊 🐻 🐸</div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">A magical math journey for Grade 3</p>
+          <h1>Math Adventure:<br><span>The Kingdom of Numbers</span></h1>
+          <p class="intro">Explore four amazing worlds, solve math puzzles, collect stars, and become a Number Hero!</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="playButton" type="button">▶ Start Adventure</button>
+            <button class="secondary-button" id="howToButton" type="button">📖 How to Play</button>
+          </div>
+        </div>
+      </div>
+      <div class="home-facts">
+        <div><span>🌳</span><strong>4 Worlds</strong><small>Explore new places</small></div>
+        <div><span>🧠</span><strong>40 Questions</strong><small>Practice your skills</small></div>
+        <div><span>⭐</span><strong>Earn Stars</strong><small>Celebrate learning</small></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY SCREEN -->
+    <section id="howScreen" class="screen">
+      <div class="section-heading">
+        <p class="eyebrow">Your adventure guide</p>
+        <h2>How to Play</h2>
+        <p>Read these simple steps, then get ready to explore.</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card"><span>🗺️</span><h3>1. Choose a world</h3><p>Start in Addition Forest. Finish a world to unlock the next one.</p></article>
+        <article class="guide-card"><span>❓</span><h3>2. Answer questions</h3><p>Read each question and choose one of the four answers.</p></article>
+        <article class="guide-card"><span>⭐</span><h3>3. Collect stars</h3><p>Earn one star for every correct answer. Try your best!</p></article>
+        <article class="guide-card"><span>🏅</span><h3>4. Earn badges</h3><p>Complete worlds and collect badges for your achievements.</p></article>
+      </div>
+      <p class="friendly-note">Remember: mistakes help your brain learn. Keep trying, Number Hero!</p>
+      <button class="primary-button" id="guideBackButton" type="button">← Back to Home</button>
+    </section>
+
+    <!-- WORLD SELECTION SCREEN -->
+    <section id="worldScreen" class="screen">
+      <div class="section-heading">
+        <p class="eyebrow">Choose your next challenge</p>
+        <h2>Explore the Kingdom</h2>
+        <p>Complete a world to unlock the next adventure.</p>
+      </div>
+      <div class="player-stats">
+        <div>⭐ Total Stars: <strong id="totalStars">0</strong></div>
+        <div>🏅 Badges: <strong id="badgeCount">0</strong></div>
+      </div>
+      <div id="worldGrid" class="world-grid"></div>
+      <button class="text-button" id="homeFromWorlds" type="button">← Main Menu</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="game-top">
+        <button class="text-button" id="backToWorlds" type="button">← Worlds</button>
+        <div class="game-stats">
+          <span>⭐ <strong id="gameStars">0</strong></span>
+          <span>Score: <strong id="gameScore">0</strong></span>
+        </div>
+      </div>
+      <div class="world-banner" id="worldBanner">
+        <div>
+          <p class="eyebrow" id="worldSubtitle">WORLD 1</p>
+          <h2 id="worldTitle">Addition Forest</h2>
+          <p id="worldDescription">Add your way through the forest!</p>
+        </div>
+        <div class="world-mascot" id="worldMascot" aria-hidden="true">🦊</div>
+      </div>
+      <div class="progress-area">
+        <div class="progress-label"><span id="questionCount">Question 1 of 10</span><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+      <div class="question-card">
+        <div class="question-number" id="questionNumber">QUESTION 1</div>
+        <h3 id="questionText">12 + 8 = ?</h3>
+        <div id="answerGrid" class="answer-grid"></div>
+        <p id="feedback" class="feedback" aria-live="polite">Choose the correct answer!</p>
+        <button class="primary-button next-button" id="nextButton" type="button" disabled>Next Question →</button>
+      </div>
+    </section>
+
+    <!-- WORLD RESULT SCREEN -->
+    <section id="resultScreen" class="screen result-screen">
+      <div class="result-card">
+        <div class="result-mascot" id="resultMascot">🎉</div>
+        <p class="eyebrow">World completed!</p>
+        <h2 id="resultTitle">You did it, Number Hero!</h2>
+        <p id="resultMessage">You finished Addition Forest.</p>
+        <div class="result-stats">
+          <div><strong id="resultScore">0/10</strong><span>Correct answers</span></div>
+          <div><strong id="resultStars">0 ⭐</strong><span>Stars earned</span></div>
+        </div>
+        <div class="badge-earned" id="badgeEarned">🏅 Forest Friend Badge</div>
+        <button class="primary-button" id="continueButton" type="button">Continue Adventure →</button>
+        <button class="secondary-button" id="resultWorldsButton" type="button">Back to Worlds</button>
+      </div>
+    </section>
+
+    <!-- FINAL RESULTS SCREEN -->
+    <section id="finalScreen" class="screen result-screen">
+      <div class="result-card final-card">
+        <div class="result-mascot">👑</div>
+        <p class="eyebrow">The kingdom celebrates you!</p>
+        <h2>You're a Number Hero!</h2>
+        <p>You explored every world and completed the Kingdom of Numbers adventure.</p>
+        <div class="result-stats">
+          <div><strong id="finalScore">40/40</strong><span>Correct answers</span></div>
+          <div><strong id="finalStars">40 ⭐</strong><span>Total stars</span></div>
+        </div>
+        <div class="badge-earned">🏆 Kingdom Math Champion</div>
+        <p id="finalMessage" class="friendly-note">Keep practicing and your math powers will grow!</p>
+        <button class="primary-button" id="restartButton" type="button">↻ Play Again</button>
+        <button class="secondary-button" id="finalHomeButton" type="button">Main Menu</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Made for curious minds · Learn, play, and grow! 🌈</p></footer>
+
+  <!-- Audio files are optional until you add your own MP3 files. -->
+  <audio id="backgroundMusic" src="assets/audio/background.mp3" loop preload="none"></audio>
+  <audio id="correctSound" src="assets/audio/correct.mp3" preload="none"></audio>
+  <audio id="incorrectSound" src="assets/audio/incorrect.mp3" preload="none"></audio>
+  <audio id="clickSound" src="assets/audio/click.mp3" preload="none"></audio>
+  <audio id="starSound" src="assets/audio/star.mp3" preload="none"></audio>
+  <audio id="levelSound" src="assets/audio/level-complete.mp3" preload="none"></audio>
+  <audio id="victoryMusic" src="assets/audio/victory.mp3" preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
